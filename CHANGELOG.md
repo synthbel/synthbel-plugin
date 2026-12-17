@@ -12,6 +12,10 @@ Predictions and fear assessments are model judgments, not survey measurements.
 - The plugin is now called `unpolled-belarus`, shown as Unpolled Belarus. The commands are `/unpolled-belarus:question` and `/unpolled-belarus:fear`. Its instructions and the server it connects to are unchanged.
 - The `synthbel` plugin stays in this marketplace with the same content, so existing installations keep working, keep updating and keep their connector sign-in. See the README to move to the new name.
 
+## Server (MCP) 0.1.8 (2026-12-17)
+
+- The sign-in page now says Unpolled Belarus instead of SynthBel. Your key, the server address and existing connections are unchanged.
+
 ## Plugin (skill) 0.2.5 (2026-10-28)
 
 - Digest and neurodigest predictions use a candidate instruction (`P0 v0.23 candidate`): the original instruction plus one rule. When a question asks how respondents assess negotiations with a country, the model considers separately whether attitudes toward that country are a valid guide. A negative attitude toward a country does not automatically carry over to negotiations with it. The candidate has not yet been benchmarked, and results carry its label. The previous instruction stays bundled for reproduction.
