@@ -1,17 +1,32 @@
 # Changelog
 
-SynthBel has two parts, and each entry below names the part it changes.
+Unpolled Belarus (formerly SynthBel) has two parts, and each entry below names the part it changes.
 
-- **Plugin (skill)**: the instructions and commands installed in your Claude or Codex client (`/synthbel:question`, `/synthbel:fear`). Its changes reach you when you update the plugin.
-- **Server (MCP)**: the SynthBel research server the plugin connects to. Its changes apply to every user at once; nothing needs to be installed.
+- **Plugin (skill)**: the instructions and commands installed in your Claude or Codex client (`/unpolled-belarus:question`, `/unpolled-belarus:fear`). Its changes reach you when you update the plugin.
+- **Server (MCP)**: the Unpolled Belarus research server the plugin connects to. Its changes apply to every user at once; nothing needs to be installed.
 
 Predictions and fear assessments are model judgments, not survey measurements.
+
+## Plugin name (2026-12-17)
+
+- The plugin is now called `unpolled-belarus`, shown as Unpolled Belarus. The commands are `/unpolled-belarus:question` and `/unpolled-belarus:fear`. Its instructions and the server it connects to are unchanged.
+- The `synthbel` plugin stays in this marketplace with the same content, so existing installations keep working, keep updating and keep their connector sign-in. See the README to move to the new name.
 
 ## Plugin (skill) 0.2.5 (2026-10-28)
 
 - Digest and neurodigest predictions use a candidate instruction (`P0 v0.23 candidate`): the original instruction plus one rule. When a question asks how respondents assess negotiations with a country, the model considers separately whether attitudes toward that country are a valid guide. A negative attitude toward a country does not automatically carry over to negotiations with it. The candidate has not yet been benchmarked, and results carry its label. The previous instruction stays bundled for reproduction.
 - Every digest request names a population. When none is given, the plugin uses adults in Belarus (18+) and says so in the answer.
 - Result cards accept printed source percentages that sum to between 98.5 and 101.5 because of rounding. Predicted distributions must still sum to 100.
+
+## Server (MCP) 0.1.7 (2026-11-11)
+
+- Evidence digests and searches requested by several users at the same moment no longer fail with `INTERNAL_ERROR`. The server waits for its database and then answers; such a call can take 10 to 30 seconds instead of about 10.
+- If the wait would exceed 45 seconds, the call returns `catalogue_overloaded`. Wait about a minute and call again.
+
+## Server (MCP) 0.1.6 (2026-11-11)
+
+- Question search no longer reads the whole question table to return its hits. Several searches started at the same moment could fail because of it.
+- When a call fails with `INTERNAL_ERROR`, the server records the cause under the invocation ID shown in the error. Quote that ID when you report a failure.
 
 ## Server (MCP) 0.1.5 (2026-10-29)
 

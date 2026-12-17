@@ -1,9 +1,21 @@
 {
   "interface": {
-    "displayName": "SynthBel"
+    "displayName": "Unpolled Belarus"
   },
   "name": "synthbel",
   "plugins": [
+    {
+      "category": "Research",
+      "name": "unpolled-belarus",
+      "policy": {
+        "authentication": "ON_INSTALL",
+        "installation": "AVAILABLE"
+      },
+      "source": {
+        "path": "./plugins/unpolled-belarus",
+        "source": "local"
+      }
+    },
     {
       "category": "Research",
       "name": "synthbel",

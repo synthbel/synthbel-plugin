@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "author": {
-    "name": "SynthBel"
+    "name": "Unpolled Belarus"
   },
-  "description": "Predict answer distributions for Belarusian survey questions, assess disclosure fear and search Belarusian survey evidence through the SynthBel research connector.",
+  "description": "Old name of Unpolled Belarus, kept so that existing installations keep working. Commands: /synthbel:question and /synthbel:fear. New installations: use the unpolled-belarus plugin.",
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "SynthBel"
+        "displayName": "SynthBel (old name of Unpolled Belarus)"
       }
     }
   },

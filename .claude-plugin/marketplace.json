@@ -1,12 +1,18 @@
 {
-  "description": "Predict answer distributions for Belarusian survey questions, assess disclosure fear and search Belarusian survey evidence through the SynthBel research connector.",
+  "description": "Predict answer distributions for Belarusian survey questions, assess disclosure fear and search Belarusian survey evidence through the Unpolled Belarus research connector.",
   "name": "synthbel",
   "owner": {
-    "name": "SynthBel"
+    "name": "Unpolled Belarus"
   },
   "plugins": [
     {
-      "description": "Predict answer distributions for Belarusian survey questions, assess disclosure fear and search Belarusian survey evidence through the SynthBel research connector.",
+      "description": "Predict answer distributions for Belarusian survey questions, assess disclosure fear and search Belarusian survey evidence through the Unpolled Belarus research connector.",
+      "name": "unpolled-belarus",
+      "source": "./plugins/unpolled-belarus",
+      "version": "0.2.5"
+    },
+    {
+      "description": "Old name of Unpolled Belarus, kept so that existing installations keep working. New installations: use unpolled-belarus.",
       "name": "synthbel",
       "source": "./plugins/synthbel",
       "version": "0.2.5"
